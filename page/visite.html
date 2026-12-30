@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visite animée · Prévision d'appels</title>
+<style>
+/*STYLE*/
+body{margin:0}a{color:inherit}*{box-sizing:border-box}html{scroll-behavior:smooth}.pied{background:#f0efeb;color:#67645e;overflow:hidden}
+.geant{margin:0;padding:.18em 0 .28em;text-align:center;font-family:"Arial Rounded MT Bold","Helvetica Neue",Arial,sans-serif;font-weight:700;font-size:clamp(72px,13vw,200px);line-height:1;letter-spacing:-.05em}
+.colonnes{display:block;width:100%;height:auto;overflow:visible}.colonnes text{font-size:14px;font-weight:600;fill:#8b7a72}
+a:focus-visible,button:focus-visible{outline:3px solid #a87b6a;outline-offset:3px}
+</style>
+</head>
+<body>
+<a class="quitter" href="index.html" title="Quitter la visite (touche Échap)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>Quitter la visite</a>
+<main>
+<section class="chap" id="parcours"><div class="scene">
+  <header class="haut-v"><a href="index.html#prochaine">Semaine prochaine</a></header><a class="nom" href="index.html">allô</a>
+
+  <article class="pas"><div class="objet"><div class="feuille"><h3>Lundi matin <span class="etat">semaine passée</span></h3><ul class="suivi">{{matin}}</ul></div></div>
+    <div class="legende"><h2>Le téléphone sonne</h2><p>tous les appels ne trouvent pas quelqu’un</p><a class="contour" href="index.html#passee">Voir la semaine</a></div></article>
+
+  <article class="pas"><div class="objet"><div class="feuille"><h3>Un jour ne ressemble pas à l’autre</h3>{{colonnes}}</div></div>
+    <div class="legende"><h2>Les habitudes</h2><p>le lundi pèse plus lourd que le vendredi</p><a class="contour" href="index.html#passee">Voir les appels</a></div></article>
+
+  <article class="pas"><div class="objet"><div class="feuille"><h3>{{test_jour}} <span class="etat">test</span></h3><div class="case"><small>Appels prévus, sans voir la réponse</small><b>{{test_prevu}}</b></div><div class="case vive"><small>Appels vraiment reçus</small><b>{{test_reel}}</b></div></div></div>
+    <div class="legende"><h2>Le test</h2><p>on cache la réponse, on prévoit, on compare</p><a class="contour" href="index.html#fiabilite">Voir la fiabilité</a></div></article>
+
+  <article class="pas"><div class="objet"><svg class="cadran" viewBox="0 0 340 340" role="img" aria-label="{{pris}} % des appels pris en moins de {{attente}} secondes"><circle cx="170" cy="170" r="150" fill="none" stroke="#f0efeb" stroke-width="16"/><circle id="arc" cx="170" cy="170" r="150" fill="none" stroke="#a87b6a" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="{{reste}}" transform="rotate(-90 170 170)"/><text id="heures" data-fin="{{pris}}" data-max="100" data-unite=" %" x="170" y="182" text-anchor="middle" font-size="68" font-weight="700" fill="#9a6453" letter-spacing="-2">{{pris}} %</text><text x="170" y="218" text-anchor="middle" font-size="16" fill="#8b7a72">avec {{pic_n}} personnes</text></svg></div>
+    <div class="legende"><h2>La réponse</h2><p>des appels pris en moins de {{attente}} secondes</p><a class="contour" href="index.html#prochaine">Essayer un effectif</a></div></article>
+
+  <article class="pas"><div class="objet"><div class="feuille"><h3>{{pic_jour}} <span class="etat plein">semaine prochaine</span></h3><ul class="suivi">{{planning}}</ul></div></div>
+    <div class="legende"><h2>La décision</h2><p>le bon nombre de personnes, à la bonne heure</p><a class="contour" href="index.html#prochaine">Voir le planning</a></div></article>
+
+  <div class="fil" data-fil="parcours"><button type="button" data-sens="-1" aria-label="Étape précédente"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button><span class="rail"><i></i></span><span class="compte">1 / 5</span><button type="button" data-sens="1" aria-label="Étape suivante"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div>
+
+  <div class="porte g"><div class="fixe"><span class="nom" aria-hidden="true">allô</span></div><p class="mots">savoir avant</p></div>
+  <div class="porte d"><div class="fixe"><div class="haut-v" aria-hidden="true"><a href="index.html#prochaine" tabindex="-1">Semaine prochaine</a></div><span class="nom" aria-hidden="true">allô</span></div><p class="mots">que ça sonne</p></div>
+  <div class="descendre">Faites défiler pour ouvrir</div>
+</div></section>
+
+<section class="chap" id="liste"><div class="scene"><div class="panneau"><div class="dedans">
+  <h2>une seule semaine, le jour le plus chargé en tête</h2>
+  <div class="rangs">{{rangs}}</div></div></div></div></section>
+
+<section class="chap pierre" id="regards"><div class="scene">
+  <div class="piste">
+    <article class="vue"><div class="objet"><div class="feuille"><h3>Délégation 1 <span class="etat">semaine prochaine</span></h3><ul class="suivi">{{delegation}}</ul></div></div>
+      <div class="legende"><h2>La délégation</h2><p>ses appels, jour par jour</p><a class="contour" href="index.html#prochaine">Voir la prévision</a></div></article>
+    <article class="vue"><div class="objet"><div class="tuiles"><div class="tuile">Appels prévus<b>{{total}}</b></div><div class="tuile t">Jour chargé<b>{{jour_max}}</b></div><div class="tuile">Écart moyen<b>{{ecart}}</b></div><div class="tuile">Semaines testées<b>{{nb_test}}</b></div></div></div>
+      <div class="legende"><h2>Le responsable</h2><p>ce qui arrive, et la confiance à lui donner</p><a class="contour" href="index.html#fiabilite">Peut-on s’y fier ?</a></div></article>
+    <article class="vue"><div class="objet"><svg class="cadran" viewBox="0 0 340 340" aria-hidden="true"><circle class="onde" cx="170" cy="170" r="150" fill="none" stroke="#a87b6a" stroke-width="3"/><circle class="onde o2" cx="170" cy="170" r="150" fill="none" stroke="#a87b6a" stroke-width="3"/><circle cx="170" cy="170" r="82" fill="#a87b6a"/><path transform="translate(122 122) scale(4)" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+      <div class="legende"><h2>L’appelant</h2><p>quelqu’un décroche</p><a class="contour" href="index.html#prochaine">Combien de personnes ?</a></div></article>
+  </div>
+  <div class="fil couche" data-fil="regards"><span class="rail"><i></i></span><button type="button" data-sens="-1" aria-label="Vue précédente"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" data-sens="1" aria-label="Vue suivante"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
+  <div class="porte g"><p class="mots">trois</p></div><div class="porte d"><p class="mots">regards</p></div>
+</div></section>
+
+<section class="invite" id="essayer"><div class="flotte"><h2>à vous de prévoir</h2><a class="contour" href="index.html#prochaine">Essayer</a></div></section>
+</main>
+<footer class="pied"><p class="geant">cinzia</p>
+  <div class="cols"><div><p>Savoir avant que ça sonne.</p><p>Démonstration : tous les appels sont inventés.</p></div>
+    <div><h3>La visite</h3><a href="#parcours">Le parcours</a><a href="#liste">La semaine</a><a href="#regards">Les regards</a></div>
+    <div><h3>Les appels</h3><a href="index.html#passee">Semaines passées</a><a href="index.html#prochaine">Semaine prochaine</a><a href="index.html#fiabilite">Fiabilité</a></div></div>
+</footer>
+<script>
+/*APPLI*/
+</script>
+</body>
+</html>
